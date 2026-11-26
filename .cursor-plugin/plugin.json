@@ -1,6 +1,7 @@
 {
   "name": "sports-datafeeds-by-rolling-insights",
   "displayName": "Sports DataFeeds by Rolling Insights",
+  "logo": "assets/logo.png",
   "version": "1.0.0",
   "description": "Live sports data for AI agents: schedules, scores, player and team stats, injuries, depth charts, play-by-play, and live game data for NFL, NBA, MLB, NHL, NCAA, soccer, PGA, and darts.",
   "author": {
