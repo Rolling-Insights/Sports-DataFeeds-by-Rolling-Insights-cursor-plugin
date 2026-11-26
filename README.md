@@ -1,34 +1,33 @@
-# Cursor plugin template
+# Sports DataFeeds by Rolling Insights (Cursor plugin)
 
-Build and publish Cursor Marketplace plugins from a single repo.
+Live sports data for AI agents through the hosted DataFeeds MCP server, plus the DataFeeds agent skill.
 
-Two starter plugins are included:
+Covers NFL, NBA, MLB, NHL, NCAA Football, NCAA Basketball, PGA, English Premier League, Serie A, La Liga, and darts.
 
-- **starter-simple**: rules and skills only
-- **starter-advanced**: rules, skills, agents, commands, hooks, MCP, and scripts
+## Setup
 
-## Getting started
+1. Get a DataFeeds RSC token. A 30-day free trial is at https://accounts.rolling-insights.com/register. Trial tokens can access the latest two seasons of player stats.
+2. In Cursor, open Plugins, then Configure, and set `RSC_TOKEN` to your token. The token is never stored in this repo.
 
-[Use this template](https://github.com/cursor/plugin-template/generate) to create a new repository, then customize:
+Without a token, the MCP endpoint returns 401. This is expected.
 
-1. `.cursor-plugin/marketplace.json`: set marketplace `name`, `owner`, and `metadata`.
-2. `plugins/*/.cursor-plugin/plugin.json`: set `name` (lowercase kebab-case), `displayName`, `author`, `description`, `keywords`, `license`, and `version`.
-3. Replace placeholder rules, skills, agents, commands, hooks, scripts, and logos.
+## What is included
 
-To add more plugins, see `docs/add-a-plugin.md`.
+- MCP server: `https://mcp.datafeeds.rolling-insights.com/mcp` (defined in `mcp.json`). 13 tools: `get_schedule`, `get_schedule_week`, `get_schedule_season`, `get_live`, `get_team_info`, `get_player_info`, `get_team_stats`, `get_player_stats`, `get_injuries`, `get_depth_charts`, `get_play_by_play`, `get_field`, `get_events`.
+- Skill: `skills/datafeeds-sports-api`, copied from [Rolling-Insights/sports-datafeeds-by-rolling-insights-skill](https://github.com/Rolling-Insights/sports-datafeeds-by-rolling-insights-skill) at commit `5ef760122ce43d916c9147580aa66af2ad0c190b` (production branch). Includes `SKILL.md`, `references/`, `scripts/`, and `tests/`.
 
-## Single plugin vs multi-plugin
+## Local test
 
-This template defaults to **multi-plugin** (multiple plugins in one repo).
+Copy this folder to `~/.cursor/plugins/local/sports-datafeeds-by-rolling-insights`, reload Cursor, and confirm the skill and the `datafeeds` MCP server load.
 
-For a **single plugin**, move your plugin folder contents to the repository root, keep one `.cursor-plugin/plugin.json`, and remove `.cursor-plugin/marketplace.json`.
+## Support
 
-## Submission checklist
+support@rolling-insights.com. Docs: https://docs.datafeeds.rolling-insights.com/
 
-- Each plugin has a valid `.cursor-plugin/plugin.json`.
-- Plugin names are unique, lowercase, and kebab-case.
-- `.cursor-plugin/marketplace.json` entries map to real plugin folders.
-- All frontmatter metadata is present in rule, skill, agent, and command files.
-- Logos are committed and referenced with relative paths.
-- `node scripts/validate-template.mjs` passes.
-- Repository link is ready for submission to the Cursor team (Slack or `kniparko@anysphere.com`).
+## License
+
+MIT. See `LICENSE`.
+
+## Updating the skill
+
+The skill copy is pinned. When the skill repo changes, re-copy the files, bump the plugin version, and record the new SHA here.

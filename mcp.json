@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "datafeeds": {
+      "url": "https://mcp.datafeeds.rolling-insights.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${RSC_TOKEN}"
+      }
+    }
+  }
+}
